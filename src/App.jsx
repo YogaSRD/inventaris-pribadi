@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import './App.css';
 import FormBarang from './components/FormBarang';
 import DaftarBarang from './components/DaftarBarang';
+import RingkasanInventaris from './components/RingkasanInventaris';
 
 const KUNCI_PENYIMPANAN = 'inventaris-pribadi';
 
@@ -46,6 +47,8 @@ function App() {
         <h1>Inventaris Pribadi</h1>
         <p>Catat barang milikmu, jumlahnya, kondisinya, dan total nilainya.</p>
       </header>
+
+      <RingkasanInventaris daftarBarang={daftarBarang} />
 
       <section className="kartu">
         <h2>Tambah Barang</h2>
