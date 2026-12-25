@@ -1,0 +1,11 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #F1F5F4;
+  color: #1F2A2E;
+  font-family: Arial, sans-serif;
+}
