@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import './App.css';
 import FormBarang from './components/FormBarang';
 import DaftarBarang from './components/DaftarBarang';
+import FilterBarang from './components/FilterBarang';
 import RingkasanInventaris from './components/RingkasanInventaris';
 
 const KUNCI_PENYIMPANAN = 'inventaris-pribadi';
@@ -18,6 +19,8 @@ function bacaData() {
 
 function App() {
   const [daftarBarang, setDaftarBarang] = useState(bacaData);
+  const [kataKunci, setKataKunci] = useState('');
+  const [kategori, setKategori] = useState('Semua');
 
   useEffect(() => {
     localStorage.setItem(KUNCI_PENYIMPANAN, JSON.stringify(daftarBarang));
@@ -41,6 +44,13 @@ function App() {
     setDaftarBarang(daftarBarang.filter((barang) => barang.id !== id));
   };
 
+  // Hanya menyaring tampilan, data asli di daftarBarang tidak berubah
+  const barangTersaring = daftarBarang.filter((barang) => {
+    const cocokNama = barang.nama.toLowerCase().includes(kataKunci.trim().toLowerCase());
+    const cocokKategori = kategori === 'Semua' || barang.kategori === kategori;
+    return cocokNama && cocokKategori;
+  });
+
   return (
     <main className="wadah">
       <header className="header-app">
@@ -57,8 +67,14 @@ function App() {
 
       <section className="kartu">
         <h2>Daftar Barang</h2>
+        <FilterBarang
+          kataKunci={kataKunci}
+          onUbahKataKunci={setKataKunci}
+          kategori={kategori}
+          onUbahKategori={setKategori}
+        />
         <DaftarBarang
-          daftarBarang={daftarBarang}
+          daftarBarang={barangTersaring}
           onUbahJumlah={ubahJumlah}
           onHapus={hapusBarang}
         />
